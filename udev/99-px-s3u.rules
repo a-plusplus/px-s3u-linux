@@ -1,0 +1,7 @@
+# PLEX PX-S3U Linux udev rules
+#
+# 1. Cold device (ASICEN AUSBDTV: 1738:5211) -> Automatically invoke as11loader
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="1738", ATTR{idProduct}=="5211", RUN+="/usr/local/bin/as11loader $env{DEVNAME}"
+
+# 2. Warm device (ASICEN PX-S3U: 0b06:0001) -> Grant read/write permissions to video group and unprivileged users
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="0b06", ATTR{idProduct}=="0001", MODE="0666", GROUP="video", TAG+="uaccess"

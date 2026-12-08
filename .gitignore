@@ -1,0 +1,50 @@
+# ==============================================================================
+# px-s3u-linux .gitignore
+# ==============================================================================
+
+# --- Secrets & Environment ---
+.env
+.env.*
+*.pem
+*.key
+id_rsa*
+*.pfx
+
+# --- Test Streams & Media Outputs ---
+*.ts
+*.m2t
+*.m2ts
+
+# --- Build Artifacts & Binaries ---
+*.o
+*.d
+*.bin.tmp
+build/
+__pycache__/
+*.pyc
+
+# Executables
+firmware/as11loader
+tools/recpx/recpx
+
+# Proprietary Firmware & Vendor Files (Never commit)
+as11loader.bin
+firmware/as11loader.bin
+*.ko
+lib/
+tools/test_official/
+
+# --- Crash Dumps & Logs ---
+core
+core.*
+vgcore.*
+*.log
+
+# --- IDE & OS Temporary Files ---
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
